@@ -1,15 +1,13 @@
 import React from 'react';
-import { useRouter } from 'next/router';
+import Link from 'next/link';
 import styles from './style.module.scss';
 
 const BackButton = ({ label = 'Voltar', path }) => {
-  const router = useRouter();
-
   return (
     <div className={styles.toBack}>
-      <a onClick={() => (path ? router.push(path) : history.back())}>
+      <Link href={path || '/'}>
         ← {label}
-      </a>
+      </Link>
     </div>
   );
 };

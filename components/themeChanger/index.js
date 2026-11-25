@@ -3,7 +3,7 @@ import { useTheme } from 'next-themes';
 import styles from './style.module.scss';
 
 const ThemeChanger = () => {
-  const { theme, setTheme } = useTheme('dark');
+  const { theme, setTheme } = useTheme('light');
 
   return (
     <div className={styles.toggle}>
@@ -11,7 +11,7 @@ const ThemeChanger = () => {
         type='checkbox'
         id='checktoggle'
         checked={theme === 'dark' ? true : false}
-        onChange={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+        onChange={() => setTheme(theme === 'light' ? 'dark' : 'light')}
       />
       <label htmlFor='checktoggle'></label>
     </div>

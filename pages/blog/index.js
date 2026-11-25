@@ -13,14 +13,21 @@ import utilStyles from '../../styles/utils.module.scss';
 
 export default function Blog({ posts }) {
   return (
-    <Layout>
+    <Layout
+      title={`${siteTitle} — Blog`}
+      description="Artigos de Isabel Rubim sobre trabalho, aprendizado e ideias."
+      canonical="https://isarubim.com/blog"
+    >
       <Head>
-        <title>{siteTitle} - Blog</title>
+        <title>{siteTitle} — Blog</title>
       </Head>
-      <BackButton path='/' label='Home' />
+      <BackButton path='/' label='Início' />
+      <nav aria-label="Idioma" className={utilStyles.languageSwitcher}>
+        <a className={utilStyles.languageLink} href="/blog" lang="pt-BR" aria-current="page">Português</a>
+        <a className={utilStyles.languageLink} href="/en/blog" lang="en">English</a>
+      </nav>
       <section className={`${utilStyles.headingMd} ${utilStyles.padding1px}`}>
-        <h2 className={utilStyles.headingLg}>📝 Blog</h2>
-        <p className={utilStyles.tag}>PT-BR</p>
+        <h1 className={utilStyles.headingLg}>📝 Blog</h1>
         <ul className={utilStyles.list}>
           {posts.map(({ id, publishedAt, slug, title }) => (
             <li
@@ -41,7 +48,7 @@ export default function Blog({ posts }) {
 }
 
 export const getStaticProps = async () => {
-  const data = await getAllPublished();
+  const data = await getAllPublished(false);
 
   return {
     props: {

@@ -66,3 +66,20 @@ img {
   max-width: 100%;
   display: block;
 }
+
+body:has(.header) {
+  --home-ink: #182521;
+  --home-muted: #48534e;
+  --home-line: #d5d9d4;
+  --home-accent: #8b472c;
+  background: #fbfaf7;
+  color: var(--home-ink);
+}
+[data-theme="dark"] body:has(.header) {
+  --home-ink: #f5f7f4;
+  --home-muted: #d0d8d2;
+  --home-line: #56615a;
+  --home-accent: #ffb28e;
+  background: #171c19;
+  color: var(--home-ink);
+}

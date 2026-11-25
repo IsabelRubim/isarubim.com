@@ -5,18 +5,21 @@ import { description as intro, siteTitle } from '../../utils';
 
 export default function Layout({
   children,
+  title = siteTitle,
   description = intro,
   canonical = 'https://isarubim.com',
   image = '/images/profile.jpg',
+  locale = 'pt_BR',
 }) {
   return (
     <div className={styles.container}>
       <ThemeChanger />
       <Meta
-        title={siteTitle}
+        title={title}
         description={description}
         canonical={canonical}
         image={image}
+        locale={locale}
       />
       <section className={styles.wrapper}>
         <main>{children}</main>

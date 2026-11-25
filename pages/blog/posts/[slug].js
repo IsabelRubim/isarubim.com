@@ -16,16 +16,21 @@ export default function Post({ post }) {
 
   return (
     <Layout
-      image={image}
+      title={`${title} — ${siteTitle}`}
       description={description}
+      image={image}
       canonical={`https://isarubim.com/blog/posts/${slug}`}
     >
       <Head>
         <title>
-          {siteTitle} - {title}
+          {title} — {siteTitle}
         </title>
       </Head>
-      <BackButton />
+      <BackButton path='/blog' label='Voltar ao blog' />
+      <nav aria-label="Idioma" className={utilStyles.languageSwitcher}>
+        <a className={utilStyles.languageLink} href="/blog" lang="pt-BR" aria-current="true">Português</a>
+        <a className={utilStyles.languageLink} href="/en/blog" lang="en">English</a>
+      </nav>
       <article>
         <h1 className={utilStyles.title}>{title}</h1>
         <div className={utilStyles.lightText}>
@@ -39,7 +44,9 @@ export default function Post({ post }) {
 }
 
 export const getStaticProps = async ({ params }) => {
-  const post = await getSinglePost(params?.slug);
+  const post = await getSinglePost(params?.slug, false);
+
+  if (!post) return { notFound: true };
 
   return {
     props: {
