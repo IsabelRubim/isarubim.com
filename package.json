@@ -5,6 +5,9 @@
   "description": "Isabel Rubim's personal website.",
   "author": "Isabel Rubim",
   "license": "MIT",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
