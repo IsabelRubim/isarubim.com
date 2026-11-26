@@ -16,7 +16,7 @@ export default function Post({ post }) {
 
   return (
     <Layout
-      title={`${title} — ${siteTitle}`}
+      title={`${title} - ${siteTitle}`}
       description={description}
       image={image}
       canonical={`https://isarubim.com/blog/posts/${slug}`}

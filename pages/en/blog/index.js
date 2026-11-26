@@ -11,7 +11,7 @@ import utilStyles from '../../../styles/utils.module.scss';
 export default function EnglishBlog({ posts }) {
   return (
     <Layout
-      title={`${siteTitle} — Blog`}
+      title={`${siteTitle} - Blog`}
       description="Articles by Isabel Rubim about work, learning, and ideas."
       canonical="https://isarubim.com/en/blog"
       locale="en_US"

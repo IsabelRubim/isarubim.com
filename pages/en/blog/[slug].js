@@ -14,7 +14,7 @@ export default function EnglishPost({ post }) {
 
   return (
     <Layout
-      title={`${title} — ${siteTitle}`}
+      title={`${title} - ${siteTitle}`}
       description={description}
       image={image}
       canonical={`https://isarubim.com/en/blog/${slug}`}
